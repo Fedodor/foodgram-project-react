@@ -1,179 +1,101 @@
 # Foodgram
 
-### Описание проекта:
-Foodgram — это сайт, где авторизованные пользователи могут подписываться на понравившихся авторов, добавлять рецепты в избранное, в корзину, скачать список ингредиентов в корзине, из добавленных в корзину рецептов.
+Foodgram is a recipe platform where users can publish recipes, follow authors, save favorites and generate a shopping list from selected recipes.
 
-### Стек технологий:
-- Python 3.9.10
-- Django 3.2.16
-- Django REST framework 3.12.4
-- Nginx
-- Docker
-- Postgres 13.0
-- Djoser 2.1.0
+This was one of my larger Django REST Framework projects. It combines backend API development, relational data models, authentication, Docker-based deployment and a React frontend.
 
-### Установка локально:
+## Main features
 
-    1. Клонировать репозиторий и перейти в него в командной строке:
+- User registration and authentication
+- Recipe publication with ingredients, tags, image and cooking time
+- Author subscriptions
+- Favorite recipes
+- Shopping cart
+- Downloadable shopping list
+- REST API with documentation
+- Admin panel for content management
+- Docker and Nginx deployment setup
 
-    ```
-    git clone git@github.com:Fedodor/kittygram_final.git
-    ```
+## Tech stack
 
-    ```
-    cd kittygram_final
-    ```
+| Area | Tools |
+| --- | --- |
+| Backend | Python, Django, Django REST Framework |
+| Auth | Djoser, token-based authentication |
+| Database | PostgreSQL |
+| Frontend | React, JavaScript, CSS |
+| Infrastructure | Docker, Docker Compose, Nginx |
+| CI/CD | GitHub Actions |
 
-    2. Создайте файл `.env` и заполните его своими данными. Все необходимые переменные перечислены в файле `.env.example`, находящемся в корневой директории проекта.
+## Local setup
 
-    3. Создайте и активируйте виртуальное окружение:
+```bash
+git clone git@github.com:Fedodor/foodgram-project-react.git
+cd foodgram-project-react
+```
 
-    ``` python -m venv venv ```
+Create `.env` in the project root. Use `.env.example` as a reference.
 
-    ``` source venv/Scripts/activate ```
+Create and activate a virtual environment:
 
-    4. Установите зависимости проекта:
-    
-    ``` python -m pip install --upgrade pip ```
+```bash
+python -m venv venv
+source venv/bin/activate  # Linux/macOS
+# venv\Scripts\activate   # Windows
+```
 
-    ``` pip install -r requirements.txt ```
+Install backend dependencies:
 
-    5. Выполните миграции:
+```bash
+python -m pip install --upgrade pip
+pip install -r backend/requirements.txt
+```
 
-    ``` python manage.py migrate ```
+Apply migrations:
 
-    6. Запустите сервер:
+```bash
+cd backend
+python manage.py migrate
+```
 
-    ``` python manage.py runserver ```
-  
-## Запуск приложения в контейнере на сервере
-1. На сервере создайте директорию для приложения:
-    ```bash
-    mkdir foodgram/infra
-    ```
-2. В папку _infra_ скопируйте файлы `docker-compose.production.yml`, `nginx.conf`.
-3. Там же создайте файл `.env` со следующими переменными:
-   ```
-   SECRET_KEY=
-   ALLOWED_HOSTS=
-   ENGINE=django.db.backends.postgresqlpostgresql
-   DB_NAME=
-   POSTGRES_USER=
-   POSTGRES_PASSWORD=
-   POSTGRES_DB=
-   DB_PORT=5432
-   ```
-4. В соответствии с `ALLOWED_HOSTS` измените `nginx.conf`.
-5. Теперь соберем и запустим контейнер:
-   ```bash
-   sudo docker compose up --build
-   ```
-6. В новом окне терминала создадим супер пользователя:
-   ```bash
-   docker compose exec backend python manage.py createsuperuser
-   ```
+Run the backend locally:
 
-## Инфраструктура проекта
-**API** - https://localhost/api/ \
-**Redoc** - https://localhost/api/docs/ \
-**Админка** -https://localhost/admin/
+```bash
+python manage.py runserver
+```
 
-### Примеры нескольких запросов и ответов к API:
+## Run with Docker
 
-1. Получение списка рецептов: \
-   **GET** `/api/recipes/` \
-   REQUEST
-   ```json
-   {
-     "count": 123,
-     "next": "http://127.0.0.1:8000/api/recipes/?page=2",
-     "previous": "http://127.0.0.1:8000/api/recipes/?page=1",
-     "results": [
-       {
-         "id": 0,
-         "tags": [
-           {
-             "id": 0,
-             "name": "Завтрак",
-             "color": "green",
-             "slug": "breakfast"
-           }
-         ],
-         "author": {
-           "email": "ya@ya.ru",
-           "id": 0,
-           "username": "user",
-           "first_name": "Ivan",
-           "last_name": "Zivan",
-           "is_subscribed": false
-         },
-         "ingredients": [
-           {
-             "id": 0,
-             "name": "Курица",
-             "measurement_unit": "г",
-             "amount": 100
-           }
-         ],
-         "is_favorited": false,
-         "is_in_shopping_cart": false,
-         "name": "string",
-         "image": "https://backend:8080/media/image.jpeg",
-         "text": "string",
-         "cooking_time": 10
-       }
-     ]
-   }
-   ```
-2. Регистрация пользователя: \
-   **POST** `/api/users/` \
-   RESPONSE
-   ```json
-   {
-     "email": "ya@ya.ru",
-     "username": "user",
-     "first_name": "Ivan",
-     "last_name": "Zivan",
-     "password": "password"
-   }
-   ```
-   REQUEST
-   ```json
-   {
-   "email": "ya@ya.ru",
-   "id": 0,
-   "username": "user",
-   "first_name": "Ivan",
-   "last_name": "Zivan"
-   }
-   ```
-3. Подписаться на пользователя: \
-   **POST** `/api/users/{id}/subscribe/`
-   REQUEST
-   ```json
-   {
-     "email": "user@example.com",
-     "id": 0,
-     "username": "user",
-     "first_name": "Ivan",
-     "last_name": "Zivan",
-     "is_subscribed": true,
-     "recipes": [
-       {
-         "id": 0,
-         "name": "string",
-         "image": "https://backend:8080/media/image.jpeg",
-         "cooking_time": 10
-       }
-     ],
-     "recipes_count": 1
-   }
-   ```
+From the project root:
 
-### Автор и проект:
+```bash
+docker compose up --build
+```
 
-https://foodgramya.ddns.net/
+Then create a superuser:
 
-[Fedodor](https://github.com/Fedodor)
+```bash
+docker compose exec backend python manage.py createsuperuser
+```
 
-(https://github.com/Fedodor/foodgram-project-react/actions/workflows/main.yml/badge.svg)
+## Useful endpoints
+
+- API: `/api/`
+- API docs: `/api/docs/`
+- Admin panel: `/admin/`
+
+## What I learned
+
+- Designing REST API endpoints around real user actions
+- Working with nested serializers and relational models
+- Deploying Django with Docker, PostgreSQL and Nginx
+- Keeping backend and frontend parts connected through a documented API
+- Configuring a basic CI/CD workflow
+
+## Repository description
+
+Recipe platform with subscriptions, favorites, shopping lists and a Django REST API. Backend with DRF, PostgreSQL, Docker, Nginx and React frontend.
+
+## Suggested topics
+
+`python` `django` `django-rest-framework` `postgresql` `docker` `nginx` `react` `rest-api` `djoser` `github-actions` `foodgram`
