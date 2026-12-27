@@ -30,13 +30,13 @@ This was one of my larger Django REST Framework projects. It combines backend AP
 ## Local setup
 
 ```bash
-git clone git@github.com:Fedodor/foodgram-project-react.git
+git clone https://github.com/Fedodor/foodgram-project-react.git
 cd foodgram-project-react
 ```
 
 Create `.env` in the project root. Use `.env.example` as a reference.
 
-Create and activate a virtual environment:
+Use Python 3.10 for the pinned Django stack. Export the database variables in your shell when running outside Docker.
 
 ```bash
 python -m venv venv
@@ -63,6 +63,14 @@ Run the backend locally:
 ```bash
 python manage.py runserver
 ```
+
+## Verify the API
+
+From `backend/`, run `python manage.py test -v 2` against a development PostgreSQL instance. The database user needs permission to create a test database. Tests cover recipe ownership, anonymous access and per-user shopping list totals.
+
+For example, adding two recipes containing 2 g and 3 g of salt must produce one 5 g line. Ordering the grouped query by ingredient and unit prevents the default recipe ordering from splitting the total.
+
+Pushes and pull requests to `master` run the checks. To publish images and deploy, run **Foodgram workflow** on `master` with **deploy** checked. That path requires the Docker Hub, SSH and Telegram secrets.
 
 ## Run with Docker
 
