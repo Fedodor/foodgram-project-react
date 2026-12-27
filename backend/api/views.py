@@ -168,6 +168,6 @@ class RecipeViewSet(ModelViewSet):
             'ingredient__name', 'ingredient__measurement_unit'
         ).annotate(
             total_qty=Sum('amount')
-        )
+        ).order_by('ingredient__name', 'ingredient__measurement_unit')
 
         return create_list_of_shopping_cart(ingredients)

@@ -1,4 +1,4 @@
-from django.http import FileResponse
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from rest_framework.response import Response
 from rest_framework import status
@@ -52,11 +52,11 @@ def create_list_of_shopping_cart(ingredients):
     shopping_list = []
     for ingredient in ingredients:
         name = ingredient['ingredient__name']
-        amount = ingredient['ingredient__measurement_unit']
-        measurement_unit = ingredient['total_qty']
+        measurement_unit = ingredient['ingredient__measurement_unit']
+        amount = ingredient['total_qty']
         shopping_list.append(f'{name}: {amount} {measurement_unit}')
     content = '\n'.join(shopping_list)
-    response = FileResponse(content, content_type='text/plain')
+    response = HttpResponse(content, content_type='text/plain; charset=utf-8')
     response['Content-Disposition'] = (
         'attachment; filename="shopping_cart.txt"'
     )
