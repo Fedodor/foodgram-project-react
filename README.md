@@ -36,7 +36,7 @@ cd foodgram-project-react
 
 Create `.env` in the project root. Use `.env.example` as a reference.
 
-Use Python 3.10 for the pinned Django stack. Export the database variables in your shell when running outside Docker.
+Use Python 3.12 and PostgreSQL 16. Export the database variables in your shell when running outside Docker. Set `DB_HOST` to `127.0.0.1` for a local PostgreSQL server or `db` inside Compose.
 
 ```bash
 python -m venv venv
@@ -64,6 +64,20 @@ Run the backend locally:
 python manage.py runserver
 ```
 
+## Frontend
+
+Use Node.js 24 and npm. From the repository root, run
+
+```bash
+cd frontend
+npm ci
+npm test
+npm run build
+npm start
+```
+
+The development server listens on port 3000 and proxies API and media requests to `127.0.0.1:8000`. Production builds go to `frontend/build`.
+
 ## Verify the API
 
 From `backend/`, run `python manage.py test -v 2` against a development PostgreSQL instance. The database user needs permission to create a test database. Tests cover recipe ownership, anonymous access and per-user shopping list totals.
@@ -71,6 +85,17 @@ From `backend/`, run `python manage.py test -v 2` against a development PostgreS
 For example, adding two recipes containing 2 g and 3 g of salt must produce one 5 g line. Ordering the grouped query by ingredient and unit prevents the default recipe ordering from splitting the total.
 
 Pushes and pull requests to `master` run the checks. To publish images and deploy, run **Foodgram workflow** on `master` with **deploy** checked. That path requires the Docker Hub, SSH and Telegram secrets.
+
+## Upgrade an existing PostgreSQL 13 installation
+
+**Before the next deployment**, migrate the database to PostgreSQL 16. Django 5.2 requires PostgreSQL 14 or newer. PostgreSQL 16 cannot use the old 13 data directory.
+
+1. Schedule downtime and stop application writes. With the old database still running, make a verified backup and keep a copy off the host. For a production Compose installation, create a custom-format dump with
+   ```bash
+   docker compose -f docker-compose.production.yml exec -T db sh -c 'pg_dump -Fc -U "$POSTGRES_USER" "$POSTGRES_DB"' > foodgram.dump
+   ```
+2. Restore the dump into an empty PostgreSQL 16 database on a **new volume** using `pg_restore --exit-on-error --no-owner` as the application database owner. Verify the restore, including user and recipe counts. Keep the original volume and media files for rollback.
+3. Set `PG_DATA_VOLUME` in the project `.env` to the exact name of the restored PostgreSQL 16 volume. Confirm the name with `docker volume inspect` before starting the updated services. Run Django migrations, check sign-in and recipe access, then resume traffic. Keep the previous application images available until validation is complete.
 
 ## Run with Docker
 

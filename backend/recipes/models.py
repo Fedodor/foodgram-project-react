@@ -81,13 +81,16 @@ class Recipe(models.Model):
     ingredients = models.ManyToManyField(
         Ingredient,
         verbose_name='Список ингредиентов',
+        related_name='recipes',
     )
     tags = models.ManyToManyField(
         Tag,
         verbose_name='Список тегов',
+        related_name='recipes',
     )
     author = models.ForeignKey(
         User,
+        related_name='recipes',
         on_delete=models.CASCADE,
     )
     pub_date = models.DateTimeField(
@@ -181,12 +184,14 @@ class ShoppingCart(models.Model):
         Recipe,
         verbose_name='Рецепты в корзине',
         on_delete=models.CASCADE,
+        related_name='shopping_cart',
         default=None,
     )
     user = models.ForeignKey(
         User,
         verbose_name='Владелец списка покупок',
         on_delete=models.CASCADE,
+        related_name='shopping_cart',
         default=None,
     )
 

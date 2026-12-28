@@ -3,7 +3,6 @@ import styles from './styles.module.css'
 import { useRecipes } from '../../utils/index.js'
 import { useEffect } from 'react'
 import api from '../../api'
-import MetaTags from 'react-meta-tags'
 
 const Favorites = ({ updateOrders }) => {
   const {
@@ -44,11 +43,9 @@ const Favorites = ({ updateOrders }) => {
 
   return <Main>
     <Container>
-      <MetaTags>
-        <title>Избранное</title>
-        <meta name="description" content="Продуктовый помощник - Избранное" />
-        <meta property="og:title" content="Избранное" />
-      </MetaTags>
+      <title>Избранное</title>
+      <meta name="description" content="Продуктовый помощник - Избранное" />
+      <meta property="og:title" content="Избранное" />
       <div className={styles.title}>
         <Title title='Избранное' />
         <CheckboxGroup

@@ -15,7 +15,6 @@ import { useEffect, useState, useContext } from 'react'
 import api from '../../api'
 import { useParams, useHistory } from 'react-router-dom'
 import { UserContext } from '../../contexts'
-import MetaTags from 'react-meta-tags'
 
 const UserPage = ({ updateOrders }) => {
   const {
@@ -77,11 +76,9 @@ const UserPage = ({ updateOrders }) => {
 
   return <Main>
     <Container className={styles.container}>
-      <MetaTags>
-        <title>{user ? `${user.first_name} ${user.last_name}` : 'Страница пользователя'}</title>
-        <meta name="description" content={user ? `Продуктовый помощник - ${user.first_name} ${user.last_name}` : 'Продуктовый помощник - Страница пользователя'} />
-        <meta property="og:title" content={user ? `${user.first_name} ${user.last_name}` : 'Страница пользователя'} />
-      </MetaTags>
+      <title>{user ? `${user.first_name} ${user.last_name}` : 'Страница пользователя'}</title>
+      <meta name="description" content={user ? `Продуктовый помощник - ${user.first_name} ${user.last_name}` : 'Продуктовый помощник - Страница пользователя'} />
+      <meta property="og:title" content={user ? `${user.first_name} ${user.last_name}` : 'Страница пользователя'} />
       <div className={styles.title}>
         <Title
           className={cn({

@@ -4,7 +4,6 @@ import api from '../../api'
 import { useEffect, useState } from 'react'
 import { useTags } from '../../utils'
 import { useParams, useHistory } from 'react-router-dom'
-import MetaTags from 'react-meta-tags'
 
 const RecipeEdit = ({ onItemDelete }) => {
   const { value, handleChange, setValue } = useTags()
@@ -103,11 +102,9 @@ const RecipeEdit = ({ onItemDelete }) => {
 
   return <Main>
     <Container>
-      <MetaTags>
-        <title>Редактирование рецепта</title>
-        <meta name="description" content="Продуктовый помощник - Редактирование рецепта" />
-        <meta property="og:title" content="Редактирование рецепта" />
-      </MetaTags>
+      <title>Редактирование рецепта</title>
+      <meta name="description" content="Продуктовый помощник - Редактирование рецепта" />
+      <meta property="og:title" content="Редактирование рецепта" />
       <Title title='Редактирование рецепта' />
       <Form
         className={styles.form}

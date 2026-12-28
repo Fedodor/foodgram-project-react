@@ -6,7 +6,6 @@ import Ingredients from './ingredients'
 import Description from './description'
 import cn from 'classnames'
 import { useRouteMatch, useParams, useHistory } from 'react-router-dom'
-import MetaTags from 'react-meta-tags'
 
 import { useRecipe } from '../../utils/index.js'
 import api from '../../api'
@@ -53,11 +52,9 @@ const SingleCard = ({ loadItem, updateOrders }) => {
   
   return <Main>
     <Container>
-      <MetaTags>
-        <title>{name}</title>
-        <meta name="description" content={`Продуктовый помощник - ${name}`} />
-        <meta property="og:title" content={name} />
-      </MetaTags>
+      <title>{name}</title>
+      <meta name="description" content={`Продуктовый помощник - ${name}`} />
+      <meta property="og:title" content={name} />
       <div className={styles['single-card']}>
         <img src={image} alt={name} className={styles["single-card__image"]} />
         <div className={styles["single-card__info"]}>

@@ -3,7 +3,6 @@ import styles from './styles.module.css'
 import { useRecipes } from '../../utils/index.js'
 import { useEffect } from 'react'
 import api from '../../api'
-import MetaTags from 'react-meta-tags'
 
 const HomePage = ({ updateOrders }) => {
   const {
@@ -45,11 +44,9 @@ const HomePage = ({ updateOrders }) => {
 
   return <Main>
     <Container>
-      <MetaTags>
-        <title>Рецепты</title>
-        <meta name="description" content="Продуктовый помощник - Рецепты" />
-        <meta property="og:title" content="Рецепты" />
-      </MetaTags>
+      <title>Рецепты</title>
+      <meta name="description" content="Продуктовый помощник - Рецепты" />
+      <meta property="og:title" content="Рецепты" />
       <div className={styles.title}>
         <Title title='Рецепты' />
         <CheckboxGroup
