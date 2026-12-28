@@ -42,3 +42,28 @@ class RecipeAPITests(APITestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn('shopping_cart.txt', response['Content-Disposition'])
         self.assertEqual(response.content.decode(), 'Соль: 5 г')
+
+
+class AuthenticationTests(APITestCase):
+    def test_registration_login_and_token_revocation(self):
+        credentials = {'email': 'new@example.org', 'password': 'Tasty-Soup-912!'}
+        response = self.client.post('/api/users/', {
+            **credentials, 'username': 'newchef',
+            'first_name': 'New', 'last_name': 'Chef',
+        }, format='json')
+        self.assertEqual(response.status_code, 201)
+        self.assertNotIn('password', response.data)
+
+        response = self.client.post('/api/auth/token/login/', credentials,
+                                    format='json')
+        self.assertEqual(response.status_code, 200)
+        self.client.credentials(
+            HTTP_AUTHORIZATION='Token ' + response.data['auth_token']
+        )
+        profile = self.client.get('/api/users/me/')
+        self.assertEqual(profile.status_code, 200)
+        self.assertEqual(profile.data['email'], credentials['email'])
+
+        logout = self.client.post('/api/auth/token/logout/')
+        self.assertEqual(logout.status_code, 204)
+        self.assertEqual(self.client.get('/api/users/me/').status_code, 401)

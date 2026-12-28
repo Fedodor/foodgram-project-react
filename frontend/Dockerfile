@@ -1,7 +1,11 @@
-FROM node:13.12.0-alpine as build
+FROM node:24-alpine AS build
 WORKDIR /app
-COPY package*.json ./
-RUN npm install
+COPY package.json package-lock.json ./
+RUN npm ci
 COPY . ./
 RUN npm run build
-CMD cp -r build result_build
+
+FROM alpine:3.23
+WORKDIR /app
+COPY --from=build /app/build ./build
+CMD ["cp", "-r", "build", "result_build"]

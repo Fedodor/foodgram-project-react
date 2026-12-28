@@ -4,7 +4,6 @@ import { useFormWithValidation } from '../../utils'
 import { AuthContext } from '../../contexts'
 import { Redirect } from 'react-router-dom'
 import { useContext } from 'react'
-import MetaTags from 'react-meta-tags'
 
 const SignIn = ({ onSignIn }) => {
   const { values, handleChange, errors, isValid, resetForm } = useFormWithValidation()
@@ -13,11 +12,9 @@ const SignIn = ({ onSignIn }) => {
   return <Main>
     {authContext && <Redirect to='/recipes' />}
     <Container>
-      <MetaTags>
-        <title>Войти на сайт</title>
-        <meta name="description" content="Продуктовый помощник - Войти на сайт" />
-        <meta property="og:title" content="Войти на сайт" />
-      </MetaTags>
+      <title>Войти на сайт</title>
+      <meta name="description" content="Продуктовый помощник - Войти на сайт" />
+      <meta property="og:title" content="Войти на сайт" />
       <Title title='Войти на сайт' />
       <Form
         className={styles.form}

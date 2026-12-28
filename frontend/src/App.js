@@ -151,7 +151,7 @@ function App() {
   useEffect(_ => {
     const token = localStorage.getItem('token')
     if (token) {
-      return api.getUserData()
+      api.getUserData()
         .then(res => {
           setUser(res)
           setLoggedIn(true)
@@ -161,6 +161,7 @@ function App() {
           setLoggedIn(false)
           history.push('/signin')
         })
+      return
     }
     setLoggedIn(false)
   }, [])

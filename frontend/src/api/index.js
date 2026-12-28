@@ -1,6 +1,5 @@
 class Api {
-  constructor (url, headers) {
-    this._url = url
+  constructor (headers) {
     this._headers = headers
   }
 
@@ -400,4 +399,4 @@ class Api {
   }
 }
 
-export default new Api(process.env.API_URL || 'http://localhost', { 'content-type': 'application/json' })
+export default new Api({ 'content-type': 'application/json' })
