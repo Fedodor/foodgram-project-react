@@ -1,5 +1,12 @@
 # Foodgram
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)
+![Django REST Framework](https://img.shields.io/badge/Django%20REST%20Framework-A30000?style=flat-square)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![React](https://img.shields.io/badge/React-087EA4?style=flat-square&logo=react&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-1767B8?style=flat-square&logo=docker&logoColor=white)
+
 Foodgram is a recipe platform where users can publish recipes, follow authors, save favorites and generate a shopping list from selected recipes.
 
 This was one of my larger Django REST Framework projects. It combines backend API development, relational data models, authentication, Docker-based deployment and a React frontend.
